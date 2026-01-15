@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sysevent_script_action">
+    <sysevent_script_action action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <condition_script/>
+        <description/>
+        <event_name>activate.life.cycle.migration</event_name>
+        <name> Aggregate Impacted Customers</name>
+        <order>100</order>
+        <script><![CDATA[
+
+(function execute(inputs, outputs) {
+    // Defensive input validation
+    var majorIssueId = (inputs.major_issue_id || '').trim();
+    var caseTable = (inputs.case_table || 'u_customer_case').trim();
+    var majorIssueField = (inputs.major_issue_field || 'u_major_issue').trim();
+    var customerNameField = (inputs.customer_name_field || 'u_customer_name').trim();
+
+    if (!majorIssueId) {
+        // No Major Issue provided → return empty outputs
+        outputs.unique_customer_names = [];
+        outputs.unique_customer_names_csv = '';
+        outputs.unique_customer_count = 0;
+        return;
+    }
+
+    // Use a map to de-duplicate while preserving display form
+    var nameMap = {};   // key: normalized name (lowercase), value: original display name
+
+    // Query cases linked to the Major Issue
+    var gr = new GlideRecord('x_1547296_app_cs_0_customer_case');
+    gr.addQuery(majorIssueField, majorIssueId);
+    gr.query();
+
+    while (gr.next()) {
+        var displayName = '';
+
+       
+
+        // If reference is not present/empty, fall back to a plain string field
+        if (!displayName && gr.isValidField(customerNameField)) {
+            displayName = (gr.getValue(customerNameField) || '').trim();
+        }
+
+        // Add to map if we have a name
+        if (displayName) {
+            var key = displayName.toLowerCase();
+            // Preserve the first-seen original display casing
+            if (!nameMap[key]) {
+                nameMap[key] = displayName;
+            }
+        }
+    }
+
+    // Convert map → array
+    var uniqueNames = Object.keys(nameMap).map(function (k) { return nameMap[k]; });
+
+    // Build CSV
+    var csv = uniqueNames.join(', ');
+
+    // Set outputs
+    outputs.unique_customer_names = uniqueNames;
+    outputs.unique_customer_names_csv = csv;
+    outputs.unique_customer_count = uniqueNames.length;
+})(inputs, outputs);
+]]></script>
+        <synchronous>false</synchronous>
+        <sys_class_name>sysevent_script_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 06:49:17</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>1745860383167610ad389f60deaad3ba</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name> Aggregate Impacted Customers</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Major Issue Communication App" source="x_1547296_major_0">556f3231835ef210ad389f60deaad3f9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Major Issue Communication App">556f3231835ef210ad389f60deaad3f9</sys_scope>
+        <sys_update_name>sysevent_script_action_1745860383167610ad389f60deaad3ba</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 06:52:09</sys_updated_on>
+    </sysevent_script_action>
+</record_update>

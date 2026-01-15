@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="80afba31835ef210ad389f60deaad342" extends="task" label="Major Issue" max_length="40" name="x_1547296_major_0_major_issue" type="collection">
+        <element choice="1" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Resolved" sequence="2" value="Resolved"/>
+                <element inactive_on_update="false" label="New" sequence="0" value="New"/>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="In Progress"/>
+                <element inactive_on_update="false" label="Closed" sequence="3" value="Closed"/>
+            </choice>
+        </element>
+        <element label="ProducImpacted" max_length="32" name="producimpacted" reference="x_1547296_produc_0_product_return" type="reference"/>
+        <element label="Impacted accounts" max_length="32" name="impacted_accounts" reference="x_1547296_compla_0_customer_complaint" type="reference"/>
+        <element label="Description" max_length="40" name="descriptio0" type="string"/>
+        <element label="Issue Name " max_length="40" name="issue_name" type="string"/>
+    </element>
+</database>

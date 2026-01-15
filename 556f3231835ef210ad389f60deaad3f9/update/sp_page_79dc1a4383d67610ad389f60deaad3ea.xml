@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_page">
+    <sp_page action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <css/>
+        <draft>false</draft>
+        <dynamic_title_structure/>
+        <human_readable_url_structure/>
+        <id>major_issue_updates</id>
+        <internal>false</internal>
+        <omit_watcher>false</omit_watcher>
+        <public>false</public>
+        <roles/>
+        <seo_script/>
+        <short_description/>
+        <sys_class_name>sp_page</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-12 08:29:51</sys_created_on>
+        <sys_id>79dc1a4383d67610ad389f60deaad3ea</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>major_issue_updates</sys_name>
+        <sys_package display_value="Major Issue Communication App" source="x_1547296_major_0">556f3231835ef210ad389f60deaad3f9</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Major Issue Communication App">556f3231835ef210ad389f60deaad3f9</sys_scope>
+        <sys_update_name>sp_page_79dc1a4383d67610ad389f60deaad3ea</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-12 08:29:51</sys_updated_on>
+        <title> Major Issue Updates</title>
+        <use_seo_script>false</use_seo_script>
+    </sp_page>
+    <sys_translated_text action="delete_multiple" query="documentkey=79dc1a4383d67610ad389f60deaad3ea"/>
+</record_update>
